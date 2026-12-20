@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type ProductSpec = {
   [key: string]: string;
@@ -161,7 +161,36 @@ const blogs = [
   },
 ];
 
+
+const clients = [
+  { name: "CleanMax", image: "/clients/cleanmax.png" },
+  { name: "Enrich Solar", image: "/clients/enrichsolar.png" },
+  { name: "Solex Energy", image: "/clients/solexenergy.png" },
+  { name: "Sterling & Wilson", image: "/clients/sterlingwilson.png" },
+  { name: "Tata Power", image: "/clients/tatapower.png" },
+  { name: "Torrent Power", image: "/clients/torrentpower.png" },
+  { name: "Gimatex", image: "/clients/gimatex.png" },
+  { name: "Repowering India", image: "/clients/repoweringindia.png" },
+  { name: "Climate Detox Renewables", image: "/clients/climatedetox.png" },
+];
+
+
+
 export default function HomePage() {
+
+  const clientTrackRef = useRef<HTMLDivElement>(null);
+
+  const scrollClients = (direction: "left" | "right") => {
+    if (clientTrackRef.current) {
+      clientTrackRef.current.scrollBy({
+        left: direction === "left" ? -300 : 300,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  
+
   const [currentSlide, setCurrentSlide] = useState(0);
 
   const heroSlides = [
@@ -354,6 +383,55 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+
+      
+{/* OUR CLIENTS */}
+
+<section className="overflow-hidden bg-white py-14 md:py-20">
+  <div className="flex items-center gap-2 px-3 md:px-6">
+
+    <button
+      onClick={() => scrollClients("left")}
+      className="shrink-0 rounded-full border border-gray-300 p-3 text-[#124B9B] transition hover:bg-[#124B9B] hover:text-white"
+      aria-label="Previous clients"
+    >
+      &#8592;
+    </button>
+
+    <div
+      ref={clientTrackRef}
+      className="client-marquee flex-1 overflow-x-auto"
+    >
+      <div className="client-marquee-track flex w-max">
+        {[...clients, ...clients].map((client, index) => (
+          <div
+            key={`${client.name}-${index}`}
+            className="flex h-28 w-44 shrink-0 items-center justify-center px-3 md:w-48"
+          >
+            <Image
+              src={client.image}
+              alt={client.name}
+              width={220}
+              height={110}
+              className="h-20 w-full object-contain"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <button
+      onClick={() => scrollClients("right")}
+      className="shrink-0 rounded-full border border-gray-300 p-3 text-[#124B9B] transition hover:bg-[#124B9B] hover:text-white"
+      aria-label="Next clients"
+    >
+      &#8594;
+    </button>
+
+  </div>
+</section>
+
 
       {/* SOLAR PANEL CLEANING VIDEOS */}
 
