@@ -36,6 +36,13 @@ export default function SiteHeader() {
           </Link>
 
           <Link
+            href="/projects"
+            className="text-[15px] font-medium text-gray-200 hover:text-white transition-colors duration-200"
+          >
+            Projects
+          </Link>
+
+          <Link
             href="/blog"
             className="text-[15px] font-medium text-gray-200 hover:text-white transition-colors duration-200"
           >
@@ -118,6 +125,15 @@ export default function SiteHeader() {
                 >
                   Products
                 </Link>
+
+                <Link
+  href="/projects"
+  className="text-[15px] font-medium text-gray-200 hover:text-white transition-colors duration-200"
+>
+  Projects
+</Link>
+
+            
 
                 <Link
                   href="/blog"

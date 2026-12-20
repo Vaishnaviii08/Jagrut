@@ -92,3 +92,48 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+
+/* CLIENT LOGO SCROLLING */
+
+.client-marquee {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.client-marquee::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* PROJECT PHOTO SLIDERS */
+
+.project-slider {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+}
+
+.project-slider::-webkit-scrollbar {
+  display: none;
+}
+
+.project-track {
+  gap: 24px;
+}
+
+.project-slide {
+  flex: 0 0 calc((100% - 48px) / 3);
+  scroll-snap-align: start;
+}
+
+.project-slider {
+  scroll-snap-type: x mandatory;
+}
+
+@media (max-width: 768px) {
+  .project-slide {
+    flex: 0 0 100%;
+  }
+}
+
