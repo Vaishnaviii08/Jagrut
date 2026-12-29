@@ -4,8 +4,20 @@
 import Image from "next/image";
 import { useRef } from "react";
 
-const projectRows = [
+type Project = {
+  image: string;
+  capacity?: string;
+  company?: string;
+  location: string;
+};
+
+const projectRows: Project[][] = [
   [
+    {
+      image: "Solex.png",
+      company: "Solex energy private limted",
+      location: "waghodia, Vadodara, Gujarat",
+    },
     {
       image: "cleanmax-amravati.png",
       capacity: "225 MW",
@@ -23,10 +35,7 @@ const projectRows = [
       company: "Repowering India",
       location: "Diyodar, Ahmedabad, Gujarat",
     },
-    {
-      image: "beed.png",
-      location: "Beed, Maharashtra",
-    },
+
   ],
   [
     {
@@ -68,15 +77,14 @@ const projectRows = [
       location: "Sastur, Dharashiv, Maharashtra",
     },
     {
-      image: "Solex.png",
-      company: "Solex energy private limted",
-      location: "waghodia, Vadodara, Gujarat",
+      image: "beed.png",
+      location: "Beed, Maharashtra",
     },
 
   ],
 ];
 
-function ProjectSlider({ projects }: { projects: typeof projectRows[0] }) {
+function ProjectSlider({ projects }: { projects: Project[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: "left" | "right") => {
@@ -114,6 +122,8 @@ function ProjectSlider({ projects }: { projects: typeof projectRows[0] }) {
                       fill
                       className="object-cover"
                       sizes="(max-width: 768px) 100vw, 33vw"
+                      loading="lazy"
+                      quality={60}
                     />
                   </div>
 
